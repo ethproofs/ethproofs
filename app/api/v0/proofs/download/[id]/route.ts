@@ -1,9 +1,9 @@
 import { db } from "@/db"
 import { getProofBinaryUrl } from "@/lib/api/proof-binaries"
 import { getTeam } from "@/lib/api/teams"
-import { withAuthAndRateLimit } from "@/lib/middleware/with-rate-limit"
+import { withAuth } from "@/lib/middleware/with-auth"
 
-export const GET = withAuthAndRateLimit(
+export const GET = withAuth(
   async (_request, { params }: { params: Promise<{ id: string }> }) => {
     const { id } = await params
     const proofId = Number(id)
@@ -36,6 +36,5 @@ export const GET = withAuthAndRateLimit(
         error instanceof Error ? error.message : "No proof binary found"
       return new Response(message, { status: 404 })
     }
-  },
-  { requests: 30, window: 60 }
+  }
 )

@@ -61,7 +61,7 @@ scoreboard for that race.
 | ORM / migrations   | Drizzle ORM + Drizzle Kit                                     |
 | Data fetching (UI) | TanStack React Query                                          |
 | Auth               | API tokens (hashed) for the API; Supabase Auth for the site   |
-| Rate limiting      | Upstash Redis                                                 |
+| Rate limiting      | Netlify edge rate limiting (per IP, `netlify.toml`)           |
 | Storage            | Supabase Storage (proof binaries, verification keys, benchmarks) |
 | Verification       | `@ethproofs/*-wasm-stark-verifier` WASM packages              |
 | Blog               | MDX files in `content/blog` (`@next/mdx`)                     |
