@@ -125,9 +125,8 @@ Two independent mechanisms:
    at the repo root wires session handling into Next.
 
 Middleware wrappers in `lib/middleware/` compose around route handlers:
-`with-auth.ts` (token validation), `with-rate-limit.ts` (Upstash, ~per-minute window,
-fails open if Redis is unavailable), and `with-telemetry.ts` (timing + error reporting
-to Telegram). There are combined helpers (auth + rate-limit) for public endpoints.
+`with-auth.ts` (token validation) and `with-telemetry.ts` (timing + error reporting
+to Telegram). Rate limiting is per IP at the Netlify edge (see `netlify.toml`).
 
 ## Public API & OpenAPI docs
 
@@ -147,7 +146,6 @@ The public API is described with Zod schemas turned into an OpenAPI 3.1 document
 | Service        | Used for                          | Where                                            |
 | -------------- | --------------------------------- | ------------------------------------------------ |
 | Supabase       | Postgres, Auth, Storage, Realtime | `utils/supabase/`, `db/`, `supabase/`            |
-| Upstash Redis  | API rate limiting                 | `lib/middleware/with-rate-limit.ts`              |
 | Nodemailer/SES | Transactional email               | `lib/server/email-service.ts`, `email-templates.ts` |
 | Telegram       | Error/timeout alerts              | `lib/middleware/with-telemetry.ts`               |
 | WASM verifiers | Proof verification                | `@ethproofs/*-wasm-stark-verifier` (see verify-service doc) |
