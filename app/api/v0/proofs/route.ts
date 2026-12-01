@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 
 import { fetchProofsFiltered } from "@/lib/api/proofs"
-import { withAuthAndRateLimit } from "@/lib/middleware/with-rate-limit"
+import { withAuth } from "@/lib/middleware/with-auth"
 
 const querySchema = z.object({
   block: z.string().optional(),
@@ -11,7 +11,7 @@ const querySchema = z.object({
   offset: z.coerce.number().int().min(0).default(0),
 })
 
-export const GET = withAuthAndRateLimit(async ({ request }) => {
+export const GET = withAuth(async ({ request }) => {
   try {
     const { searchParams } = new URL(request.url)
     const query = {
