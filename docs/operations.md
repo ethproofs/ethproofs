@@ -28,12 +28,6 @@ From `.env.example`:
 | `SECRET`                                             | Secret for API auth tokens               |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`             | Error/alert reporting                    |
 | `EMAIL_FROM`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Transactional email (AWS SES) |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Rate limiting (referenced in middleware) |
-
-> Some vars (Upstash) aren't in `.env.example` but are read by the code — grab
-> their values from the deployment environment when you set up production-like local
-> runs. Rate limiting fails open if Redis is missing, so the app still runs locally
-> without Upstash.
 
 ### Useful scripts (`package.json`)
 
@@ -147,10 +141,12 @@ credentials. The `scripts/input` and `scripts/output` folders hold their data fi
 Hosted on **Netlify** (build badge in the root README). `netlify.toml` configures:
 
 - A 301 redirect from `ethproofs.com` → `ethproofs.org`.
-- **Edge rate limiting** (per IP, before functions run): `/api/v0/proofs` is permissive
-  (10000), proof write endpoints (`proved`/`proving`/`queued`) are tight (60), downloads
-  (100), and all other `/api/*` (30). This is in addition to the Upstash limiter in
-  `lib/middleware/`.
+- **Edge rate limiting** (per IP, before functions run) via `[redirects.rate_limit]`:
+  the public zip/vk downloads (`proofs/download/block/*`, `proofs/download/cluster/*`,
+  `verification-keys/active`) allow 10/min, and all other `/api/v0/*` 600/min. These are
+  thresholds: Netlify can take up to 10s to start returning 429 once one is crossed.
+  Invalid rules don't fail the deploy; check the deploy log's post-processing step for
+  "Processed N programmatic custom rate limiting rules".
 
 ISR/cache revalidation is triggered through `app/api/revalidate` (used by Netlify and
 manual cache busting). Cache tags are defined in `lib/constants.ts` (`TAGS`).

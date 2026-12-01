@@ -7,29 +7,46 @@
   status = 301
   force = true
 
-# Edge-level rate limiting for DDoS protection
-# These rules block at the edge before reaching serverless functions
+[[redirects]]
+  from = "/api/v0/proofs/download/block/*"
+  to = "/api/v0/proofs/download/block/:splat"
+  status = 200
+  force = true
 
-# Permissive for read-only proofs list
-[[rate_limiting]]
-  paths = ["/api/v0/proofs"]
-  limit_per_ip = 10000
-  actions = [{type = "block"}]
+  [redirects.rate_limit]
+    window_limit = 10
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
 
-# Strict limit on proof write endpoints
-[[rate_limiting]]
-  paths = ["/api/v0/proofs/proved", "/api/v0/proofs/proving", "/api/v0/proofs/queued"]
-  limit_per_ip = 60
-  actions = [{type = "block"}]
+[[redirects]]
+  from = "/api/v0/proofs/download/cluster/*"
+  to = "/api/v0/proofs/download/cluster/:splat"
+  status = 200
+  force = true
 
-# Strict limit on proof downloads
-[[rate_limiting]]
-  paths = ["/api/v0/proofs/download/*"]
-  limit_per_ip = 100
-  actions = [{type = "block"}]
+  [redirects.rate_limit]
+    window_limit = 10
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
 
-# General rate limit on other API endpoints
-[[rate_limiting]]
-  paths = ["/api/*"]
-  limit_per_ip = 30
-  actions = [{type = "block"}]
+[[redirects]]
+  from = "/api/v0/verification-keys/active"
+  to = "/api/v0/verification-keys/active"
+  status = 200
+  force = true
+
+  [redirects.rate_limit]
+    window_limit = 10
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
+
+[[redirects]]
+  from = "/api/v0/*"
+  to = "/api/v0/:splat"
+  status = 200
+  force = true
+
+  [redirects.rate_limit]
+    window_limit = 600
+    window_size = 60
+    aggregate_by = ["ip", "domain"]

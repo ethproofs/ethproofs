@@ -1,9 +1,9 @@
 import { db } from "@/db"
 import { getTeam } from "@/lib/api/teams"
 import { downloadVerificationKey } from "@/lib/api/verification-keys"
-import { withAuthAndRateLimit } from "@/lib/middleware/with-rate-limit"
+import { withAuth } from "@/lib/middleware/with-auth"
 
-export const GET = withAuthAndRateLimit(
+export const GET = withAuth(
   async ({ apiKey }, { params }: { params: Promise<{ id: string }> }) => {
     // Restrict to admin mode
     if (apiKey?.mode !== "admin") {
@@ -70,6 +70,5 @@ export const GET = withAuthAndRateLimit(
         "Content-Disposition": `attachment; filename="${filename}"`,
       },
     })
-  },
-  { requests: 30, window: 60 }
+  }
 )
