@@ -41,8 +41,8 @@
     aggregate_by = ["ip", "domain"]
 
 [[redirects]]
-  from = "/api/*"
-  to = "/api/:splat"
+  from = "/api/v0/*"
+  to = "/api/v0/:splat"
   status = 200
   force = true
 

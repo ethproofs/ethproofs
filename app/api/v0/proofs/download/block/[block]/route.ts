@@ -4,10 +4,10 @@ import { db } from "@/db"
 import { downloadProofBinary } from "@/lib/api/proof-binaries"
 import { getTeam } from "@/lib/api/teams"
 
-export const GET = async (
+export async function GET(
   _request: Request,
   params: { params: Promise<{ block: string }> }
-) => {
+) {
   const { block: blockHash } = await params.params
 
   const block = await db.query.blocks.findFirst({

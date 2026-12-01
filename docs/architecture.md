@@ -25,7 +25,8 @@ authenticated, the shape of the public API, and the external services the app ta
 | Add a public API endpoint  | `app/api/v0/.../route.ts` + document it in `lib/openapi/`          |
 | Add an internal API for UI  | `app/api/.../route.ts`                                            |
 | Write a DB query/aggregation| `lib/api/*.ts`                                                    |
-| Change auth / rate limiting | `lib/middleware/`                                                 |
+| Change auth                 | `lib/middleware/`                                                 |
+| Change rate limiting        | `netlify.toml`                                                    |
 | Add a page                  | `app/<route>/page.tsx`                                            |
 | App-wide constants          | `lib/constants.ts`                                                |
 

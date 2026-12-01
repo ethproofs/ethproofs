@@ -7,10 +7,10 @@ import { getTeam } from "@/lib/api/teams"
 const DEFAULT_LIMIT = 25
 const MAX_LIMIT = 100
 
-export const GET = async (
+export async function GET(
   request: Request,
   params: { params: Promise<{ clusterId: string }> }
-) => {
+) {
   const { clusterId } = await params.params
   const url = new URL(request.url)
   const requestedLimit = Number(url.searchParams.get("limit"))

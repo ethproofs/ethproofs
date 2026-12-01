@@ -2,7 +2,7 @@ import { db } from "@/db"
 import { downloadVerificationKey } from "@/lib/api/verification-keys"
 import { isMultiGpuCluster } from "@/lib/cluster"
 
-export const GET = async () => {
+export async function GET() {
   try {
     // Query all active cluster versions with their vk paths
     const activeClusterVersions = await db.query.clusterVersions.findMany({
