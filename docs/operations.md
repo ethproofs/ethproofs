@@ -143,8 +143,10 @@ Hosted on **Netlify** (build badge in the root README). `netlify.toml` configure
 - A 301 redirect from `ethproofs.com` → `ethproofs.org`.
 - **Edge rate limiting** (per IP, before functions run) via `[redirects.rate_limit]`:
   the public zip/vk downloads (`proofs/download/block/*`, `proofs/download/cluster/*`,
-  `verification-keys/active`) allow 10/min, and all other `/api/v0/*` 600/min. Invalid
-  rules don't fail the deploy; check the deploy log's post-processing step.
+  `verification-keys/active`) allow 10/min, and all other `/api/v0/*` 600/min. These are
+  thresholds: Netlify can take up to 10s to start returning 429 once one is crossed.
+  Invalid rules don't fail the deploy; check the deploy log's post-processing step for
+  "Processed N programmatic custom rate limiting rules".
 
 ISR/cache revalidation is triggered through `app/api/revalidate` (used by Netlify and
 manual cache busting). Cache tags are defined in `lib/constants.ts` (`TAGS`).
