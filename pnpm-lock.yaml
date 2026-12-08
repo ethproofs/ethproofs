@@ -46,8 +46,8 @@ importers:
         specifier: ^0.1.0
         version: 0.1.0
       '@ethproofs/ziren-wasm-stark-verifier':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.0
+        version: 0.3.0
       '@ethproofs/zisk-wasm-stark-verifier':
         specifier: ^0.5.0
         version: 0.5.0
@@ -1685,8 +1685,8 @@ packages:
     resolution: {integrity: sha512-AkDOOZ0hsfOpulNQdc9e01LtGbOyy72qHTFpP4CxnKn0BsLnihevRweOmzJ2r4pjoRC0CfVVuMXWjSKmLzyz/Q==}
     engines: {node: '>=16.0.0'}
 
-  '@ethproofs/ziren-wasm-stark-verifier@0.2.0':
-    resolution: {integrity: sha512-4BYG9v3mp/F7JkcSkzRvF8PY/bDeN41pZmWEFjsL+dBVaqC3x7cy7K0FuOYWqZdNEIowuNYKcOuQ5tNJmRQA1A==}
+  '@ethproofs/ziren-wasm-stark-verifier@0.3.0':
+    resolution: {integrity: sha512-3q4jF9Z+Pjs+Vvs26VStpMiOvWaaCqknmE0bKYBiiayDPnNbfGI8EkIBtmw9JIyAG3DC6MEjXjOpEf7SVyugeg==}
     engines: {node: '>=16.0.0'}
 
   '@ethproofs/zisk-wasm-stark-verifier@0.1.6':
@@ -9670,7 +9670,7 @@ snapshots:
 
   '@ethproofs/venus-wasm-stark-verifier@0.1.0': {}
 
-  '@ethproofs/ziren-wasm-stark-verifier@0.2.0': {}
+  '@ethproofs/ziren-wasm-stark-verifier@0.3.0': {}
 
   '@ethproofs/zisk-wasm-stark-verifier@0.1.6': {}
 
