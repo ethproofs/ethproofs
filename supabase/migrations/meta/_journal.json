@@ -533,6 +533,13 @@
       "when": 1791925822155,
       "tag": "0075_rewrite-proof-stats-mvs",
       "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1798043566681,
+      "tag": "0076_replace-daily-stats-triggers-with-cron",
+      "breakpoints": true
     }
   ]
 }
